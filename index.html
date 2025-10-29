@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>AstroFeeling • Daily Astrology & Future Glimpse</title>
+    <style>
+      :root {
+        --bg: #071226;
+        --muted: #9aa4b2;
+        --glass: rgba(255, 255, 255, 0.04);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+          Roboto, "Helvetica Neue", Arial;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+      body {
+        background: radial-gradient(
+            900px 500px at 10% 10%,
+            rgba(255, 209, 102, 0.04),
+            transparent
+          ),
+          radial-gradient(
+            600px 300px at 90% 90%,
+            rgba(99, 102, 241, 0.03),
+            transparent
+          ),
+          var(--bg);
+        color: #e6eef8;
+        display: flex;
+        justify-content: center;
+        padding: 28px;
+        overflow-y: auto;
+      }
+      .container {
+        width: 100%;
+        max-width: 980px;
+      }
+      .card {
+        display: grid;
+        grid-template-columns: 1fr 360px;
+        gap: 22px;
+        background: rgba(255, 255, 255, 0.01);
+        border-radius: 20px;
+        padding: 28px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding-bottom: 14px;
+      }
+      .logo {
+        width: 72px;
+        height: 72px;
+        border-radius: 16px;
+        background: linear-gradient(135deg, #ffd166, #ef476f);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        color: #071226;
+        font-size: 28px;
+        flex-shrink: 0;
+      }
+      h1 {
+        margin: 0;
+        font-size: 20px;
+      }
+      p.lead {
+        margin: 6px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .main {
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .top-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      .now {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .time {
+        font-weight: 700;
+        font-size: 18px;
+      }
+      .tz {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .feeling {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 14px;
+        border-radius: 12px;
+        background: var(--glass);
+      }
+      .feeling .emoji {
+        font-size: 48px;
+        display: inline-block;
+        animation: float 3s ease-in-out infinite;
+      }
+      .feeling .meta {
+        display: flex;
+        flex-direction: column;
+      }
+      .meta .title {
+        font-weight: 800;
+        font-size: 18px;
+      }
+      .meta .sub {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .forecast,
+      .thoughts,
+      .future,
+      .loveLife {
+        display: grid;
+        gap: 10px;
+      }
+      .card-mini {
+        background: rgba(255, 255, 255, 0.02);
+        padding: 12px;
+        border-radius: 12px;
+      }
+      .card-mini h3 {
+        margin: 0;
+        font-size: 14px;
+      }
+      .card-mini p {
+        margin: 6px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .future,
+      .loveLife {
+        padding: 14px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.01);
+      }
+      .loveLifeEmoji {
+        animation: pulse 2.5s ease-in-out infinite;
+        display: inline-block;
+      }
+      .thoughts {
+        padding: 14px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.02);
+      }
+      aside {
+        padding: 18px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.01);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      label {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      input,
+      select,
+      button {
+        width: 100%;
+        padding: 10px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.04);
+        background: transparent;
+        color: inherit;
+      }
+      .controls {
+        display: flex;
+        gap: 10px;
+      }
+      .btn {
+        cursor: pointer;
+      }
+      footer {
+        margin-top: 10px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      @media (max-width: 900px) {
+        .card {
+          grid-template-columns: 1fr;
+        }
+        aside {
+          order: 2;
+        }
+      }
+      @media (max-width: 500px) {
+        .logo {
+          width: 64px;
+          height: 64px;
+          font-size: 24px;
+        }
+      }
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-6px);
+        }
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+        50% {
+          transform: scale(1.1);
+          opacity: 0.8;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="card">
+        <div class="main">
+          <header>
+            <div class="logo">AF</div>
+            <div>
+              <h1>AstroFeeling — Daily Mood & Thoughts</h1>
+              <p class="lead">
+                Discover your current vibe, likely thoughts, today's forecast,
+                and possible life themes. Personalized by time, name, and
+                zodiac.
+              </p>
+            </div>
+          </header>
+
+          <div class="top-row">
+            <div class="now">
+              <div class="time" id="time">--:--</div>
+              <div class="tz" id="tz">local time</div>
+            </div>
+            <div class="small" id="signDisplay">Zodiac: —</div>
+          </div>
+
+          <div class="feeling">
+            <div class="emoji" id="feelingEmoji">✨</div>
+            <div class="meta">
+              <div class="title" id="feelingTitle">Your current vibe</div>
+              <div class="sub" id="feelingSubtitle">
+                How the day is coloring your mood
+              </div>
+            </div>
+          </div>
+
+          <div class="forecast">
+            <div class="card-mini">
+              <h3>Now</h3>
+              <p id="moodNowText">—</p>
+            </div>
+            <div class="card-mini">
+              <h3>Today</h3>
+              <p id="moodTodayText">—</p>
+            </div>
+            <div class="card-mini">
+              <h3>Advice</h3>
+              <p id="moodAdviceText">—</p>
+            </div>
+          </div>
+
+          <div class="thoughts">
+            <h3>Likely thoughts / mental focus</h3>
+            <ul
+              id="thoughtTopicsList"
+              style="margin: 4px 0 0 16px; color: var(--muted)"
+            ></ul>
+          </div>
+
+          <div class="future">
+            <h3>Today's forecast</h3>
+            <p id="todayForecast">—</p>
+            <hr style="opacity: 0.04; margin: 12px 0" />
+            <h3>Life glimpse</h3>
+            <p id="lifeGlimpse">—</p>
+          </div>
+
+          <div class="loveLife">
+            <h3>Love & Marriage Glimpse</h3>
+            <p id="loveLifeForecast">—</p>
+          </div>
+
+          <footer>
+            <small
+              >AstroFeeling is for entertainment and self-reflection — not a
+              substitute for professional advice.</small
+            >
+          </footer>
+        </div>
+
+        <aside>
+          <div>
+            <label for="birth">Enter your birthdate (optional)</label>
+            <input id="birth" type="date" class="small" />
+          </div>
+          <div>
+            <label for="name">Your name (optional — helps personalize)</label>
+            <input id="name" type="text" placeholder="e.g. Aditi" />
+          </div>
+          <div>
+            <label for="tone">Tone</label>
+            <select id="tone">
+              <option value="gentle">Gentle & encouraging</option>
+              <option value="direct">Direct & blunt</option>
+              <option value="mystic">Mystic & poetic</option>
+            </select>
+          </div>
+          <div class="controls">
+            <button id="readBtn" class="btn">Generate reading</button>
+            <button id="copyBtn" class="btn">Copy reading</button>
+          </div>
+          <div>
+            <label>Seed</label>
+            <input
+              id="seedInput"
+              class="small"
+              placeholder="(optional) reproduce a reading"
+            />
+          </div>
+          <div style="font-size: 12px; color: var(--muted)">
+            Tip: leave birthdate empty for quick mood based on current time &
+            weekday. Add birthdate for Zodiac-specific flavor.
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <script>
+      // ---- Helpers ----
+      function mulberry32(a) {
+        return function () {
+          a |= 0;
+          a = (a + 0x6d2b79f5) | 0;
+          var t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      function pick(rng, arr) {
+        return arr[Math.floor(rng() * arr.length)];
+      }
+
+      const zodiacSigns = [
+        { name: "Capricorn", start: "12-22", end: "01-19" },
+        { name: "Aquarius", start: "01-20", end: "02-18" },
+        { name: "Pisces", start: "02-19", end: "03-20" },
+        { name: "Aries", start: "03-21", end: "04-19" },
+        { name: "Taurus", start: "04-20", end: "05-20" },
+        { name: "Gemini", start: "05-21", end: "06-20" },
+        { name: "Cancer", start: "06-21", end: "07-22" },
+        { name: "Leo", start: "07-23", end: "08-22" },
+        { name: "Virgo", start: "08-23", end: "09-22" },
+        { name: "Libra", start: "09-23", end: "10-22" },
+        { name: "Scorpio", start: "10-23", end: "11-21" },
+        { name: "Sagittarius", start: "11-22", end: "12-21" },
+      ];
+
+      function zodiacFromDate(d) {
+        if (!d) return null;
+        const mm = String(d.getMonth() + 1).padStart(2, "0");
+        const dd = String(d.getDate()).padStart(2, "0");
+        const cur = Number(mm) * 100 + Number(dd);
+        for (const z of zodiacSigns) {
+          const [sM, sD] = z.start.split("-").map(Number);
+          const [eM, eD] = z.end.split("-").map(Number);
+          const start = sM * 100 + sD;
+          const end = eM * 100 + eD;
+          if (start <= end) {
+            if (cur >= start && cur <= end) return z.name;
+          } else {
+            if (cur >= start || cur <= end) return z.name;
+          }
+        }
+        return null;
+      }
+
+      function timeToFeelingSeed(date) {
+        return Number(
+          String(date.getFullYear()) +
+            String(date.getMonth() + 1).padStart(2, "0") +
+            String(date.getDate()).padStart(2, "0") +
+            String(date.getHours()).padStart(2, "0")
+        );
+      }
+      function formatTime(d) {
+        return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      }
+      function updateClock() {
+        const now = new Date();
+        document.getElementById("time").textContent = formatTime(now);
+        document.getElementById("tz").textContent =
+          now.toString().match(/\(([^)]+)\)$/)?.[1] ||
+          Intl.DateTimeFormat().resolvedOptions().timeZone;
+      }
+
+      // Partner timing
+      function getPartnerTiming(zodiac, rng) {
+        const zodiacSpeed = {
+          Aries: [1, 3],
+          Taurus: [3, 6],
+          Gemini: [1, 4],
+          Cancer: [2, 5],
+          Leo: [1, 3],
+          Virgo: [3, 6],
+          Libra: [1, 4],
+          Scorpio: [2, 5],
+          Sagittarius: [1, 3],
+          Capricorn: [3, 6],
+          Aquarius: [1, 4],
+          Pisces: [2, 5],
+        };
+        const [minMonths, maxMonths] = zodiacSpeed[zodiac] || [2, 5];
+        const alreadyMetChance = rng();
+        if (alreadyMetChance < 0.3) {
+          return "💖 You may have already met your future partner; pay attention to familiar connections.";
+        } else {
+          const months = Math.floor(
+            minMonths + rng() * (maxMonths - minMonths + 1)
+          );
+          if (months <= 1)
+            return "✨ A meaningful encounter could happen very soon, within the next few weeks.";
+          else
+            return `🕒 You are likely to meet your future partner in about ${months} month${
+              months > 1 ? "s" : ""
+            }.`;
+        }
+      }
+
+      // ---- Generate Reading ----
+      function generateReading(options = {}) {
+        const now = new Date();
+        let seed = timeToFeelingSeed(now);
+        if (options.seed) seed = options.seed;
+        if (options.name)
+          seed += options.name
+            .split("")
+            .reduce((s, c) => s + c.charCodeAt(0), 0);
+        const rng = mulberry32(seed >>> 0);
+        const weekday = now.getDay();
+        const hour = now.getHours();
+
+        const moodBases = [
+          "calm",
+          "restless",
+          "curious",
+          "confident",
+          "melancholic",
+          "joyful",
+          "reflective",
+          "anxious",
+          "hopeful",
+          "busy",
+        ];
+        const emojis = {
+          calm: "🌊",
+          restless: "⚡",
+          curious: "🧭",
+          confident: "🦁",
+          melancholic: "🌧️",
+          joyful: "🌞",
+          reflective: "🔮",
+          anxious: "😬",
+          hopeful: "🌱",
+          busy: "🌀",
+        };
+        const weekdayMoodMap = [
+          "calm",
+          "hopeful",
+          "busy",
+          "curious",
+          "confident",
+          "joyful",
+          "reflective",
+        ];
+        let baseMood = weekdayMoodMap[weekday] || "calm";
+        if (hour >= 22 || hour < 6)
+          baseMood = pick(rng, ["calm", "reflective", "melancholic"]);
+        else if (hour >= 6 && hour < 10)
+          baseMood = pick(rng, ["hopeful", "calm", "busy"]);
+        else if (hour >= 10 && hour < 16)
+          baseMood = pick(rng, ["busy", "curious", "confident"]);
+        else baseMood = pick(rng, ["restless", "reflective", "joyful"]);
+        const modifier = pick(rng, [
+          "with a sprinkle of boldness",
+          "softly",
+          "with surprising clarity",
+          "carrying nostalgia",
+          "ready for change",
+          "guarded yet open",
+        ]);
+
+        const feelingTitle =
+          (options.name ? options.name + ", your vibe is" : "Your vibe is") +
+          " " +
+          baseMood;
+        const feelingEmoji = emojis[baseMood] || "✨";
+        const feelingSubtitle =
+          baseMood.charAt(0).toUpperCase() +
+          baseMood.slice(1) +
+          " — " +
+          modifier;
+
+        const dayTemplates = [
+          "A small door opens: an unexpected message or meeting brings new context. Be curious, not reactive.",
+          "Focus is rewarded today. One clear choice removes three small worries.",
+          "Emotions feel louder than facts — pause before you reply to heated words.",
+          "A chance to help someone appears; the ripple benefits you later.",
+          "An idea sparks that may need time to grow; note it down rather than acting fast.",
+        ];
+        const todayForecast = pick(rng, dayTemplates);
+        const lifeThemes = [
+          "A season of learning: new skills or mentors may shift your path over months.",
+          "A relationship theme: deepening trust for one connection, gentle endings for another.",
+          "A move or change of environment becomes possible — think small steps rather than leaps.",
+          "Financial rebalancing: a steady plan helps more than a risky jump.",
+          "Creative energy grows — an old hobby or project may return with fresh meaning.",
+        ];
+        const lifeAdvice =
+          pick(rng, lifeThemes) +
+          " " +
+          pick(rng, [
+            "Stay curious.",
+            "Journal small wins.",
+            "Speak kindly to yourself.",
+            "Save a little each month.",
+            "Make room for rest.",
+          ]);
+        const adv = pick(rng, [
+          "Listen first, speak second.",
+          "Write it down — the act of writing clears the fog.",
+          "Say yes to one small thing that scares you.",
+          "Protect your energy — decline politely when needed.",
+        ]);
+        const thoughtTopics = [
+          "relationships",
+          "career",
+          "self-growth",
+          "creativity",
+          "future plans",
+          "finances",
+          "health",
+          "family",
+          "friendship",
+          "romance",
+        ];
+        const topicsToday = [
+          pick(rng, thoughtTopics),
+          pick(rng, thoughtTopics),
+          pick(rng, thoughtTopics),
+        ];
+
+        const zodiac = options.birth
+          ? zodiacFromDate(new Date(options.birth))
+          : null;
+        const loveMessagesByZodiac = {
+          Aries: [
+            "A passionate connection may soon enter your life.",
+            "Romantic sparks today lead to clarity tomorrow.",
+          ],
+          Taurus: [
+            "Stable love may already surround you; appreciate it today.",
+            "Slow-building romance is favorable now.",
+          ],
+          Gemini: [
+            "Curiosity brings a flirtation; communication is key.",
+            "You may meet someone new through friends soon.",
+          ],
+          Cancer: [
+            "Emotional depth strengthens current bonds.",
+            "Someone significant may appear from your past.",
+          ],
+          Leo: [
+            "Charm and confidence attract admiration today.",
+            "A playful romantic encounter awaits soon.",
+          ],
+          Virgo: [
+            "Practicality aids love; small gestures impress.",
+            "A future partner could appear in your daily routines.",
+          ],
+          Libra: [
+            "Balance in love brings clarity; consider intentions.",
+            "Romantic energy may come through social gatherings.",
+          ],
+          Scorpio: [
+            "Intensity in relationships grows; embrace honesty.",
+            "A transformative connection may appear unexpectedly.",
+          ],
+          Sagittarius: [
+            "Adventure may guide you to a new love.",
+            "Someone sharing your passions could appear soon.",
+          ],
+          Capricorn: [
+            "Long-term love themes may solidify today.",
+            "You may recognize a partner you’ve known indirectly before.",
+          ],
+          Aquarius: [
+            "Unique encounters spark curiosity and excitement.",
+            "A new friend may turn into something more.",
+          ],
+          Pisces: [
+            "Romance may feel dreamy; trust intuition.",
+            "An existing or past connection could deepen unexpectedly.",
+          ],
+        };
+        const loveOptions = zodiac
+          ? loveMessagesByZodiac[zodiac]
+          : [
+              "Love may bring surprises today; small gestures matter.",
+              "A new connection may spark curiosity; for couples, gentle moments deepen trust.",
+            ];
+        const loveMessage = pick(rng, loveOptions);
+        const partnerTiming = getPartnerTiming(zodiac || "Pisces", rng);
+        const loveLifeForecast = loveMessage + "\n" + partnerTiming;
+
+        return {
+          emoji: feelingEmoji,
+          title: feelingTitle,
+          subtitle: feelingSubtitle,
+          nowText: "You feel " + baseMood + ". " + modifier,
+          todayText: todayForecast,
+          adviceText: adv,
+          todayForecast: todayForecast,
+          lifeGlimpse: lifeAdvice,
+          thoughts: topicsToday,
+          loveLifeForecast: loveLifeForecast,
+          seedUsed: seed,
+        };
+      }
+
+      // ---- Render Reading ----
+      function renderReading(reading) {
+        document.getElementById("feelingEmoji").textContent = reading.emoji;
+        const loveText = reading.loveLifeForecast.replace(
+          /(💖|✨|🕒)/g,
+          '<span class="loveLifeEmoji">$1</span>'
+        );
+        document.getElementById("loveLifeForecast").innerHTML = loveText;
+        document.getElementById("feelingTitle").textContent = reading.title;
+        document.getElementById("feelingSubtitle").textContent =
+          reading.subtitle;
+        document.getElementById("moodNowText").textContent = reading.nowText;
+        document.getElementById("moodTodayText").textContent =
+          reading.todayText;
+        document.getElementById("moodAdviceText").textContent =
+          reading.adviceText;
+        document.getElementById("todayForecast").textContent =
+          reading.todayForecast;
+        document.getElementById("lifeGlimpse").textContent =
+          reading.lifeGlimpse;
+
+        const listEl = document.getElementById("thoughtTopicsList");
+        listEl.innerHTML = "";
+        reading.thoughts.forEach((t) => {
+          const li = document.createElement("li");
+          li.textContent = t;
+          listEl.appendChild(li);
+        });
+
+        document.getElementById("signDisplay").textContent =
+          "Zodiac: " +
+          (document.getElementById("birth").value
+            ? zodiacFromDate(new Date(document.getElementById("birth").value))
+            : "—");
+
+        window._lastReadingText =
+          reading.title +
+          "\n" +
+          reading.subtitle +
+          "\n" +
+          reading.nowText +
+          "\n" +
+          reading.todayText +
+          "\n" +
+          reading.adviceText +
+          "\n" +
+          reading.todayForecast +
+          "\n" +
+          reading.lifeGlimpse +
+          "\nLove: " +
+          reading.loveLifeForecast +
+          "\nThoughts: " +
+          reading.thoughts.join(", ");
+      }
+
+      // ---- Auto-update ----
+      function produceAndRender() {
+        const name = document.getElementById("name").value;
+        const birth = document.getElementById("birth").value;
+        const seedInput = document.getElementById("seedInput").value;
+        const seed = seedInput ? parseInt(seedInput) : undefined;
+        const reading = generateReading({
+          name: name,
+          seed: seed,
+          birth: birth,
+        });
+        renderReading(reading);
+      }
+      document
+        .getElementById("readBtn")
+        .addEventListener("click", produceAndRender);
+      document.getElementById("copyBtn").addEventListener("click", () => {
+        navigator.clipboard.writeText(window._lastReadingText || "");
+        alert("Reading copied!");
+      });
+      document
+        .getElementById("birth")
+        .addEventListener("change", produceAndRender);
+
+      produceAndRender();
+      updateClock();
+      setInterval(() => {
+        updateClock();
+        produceAndRender();
+      }, 60000);
+    </script>
+  </body>
+</html>
